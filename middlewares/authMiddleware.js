@@ -21,6 +21,9 @@ const authenticateToken = async (req, res, next) => {
     if (user.valid_thru < new Date()) {
       return res.status(401).json({ error: 'A token lejárt.' }); // Unauthorized
     }
+    if (!user.admin) {
+        return res.status(403).json({ error: 'Nincs admin jogosultságod!' });
+    }
 
     req.user = user; // A felhasználói adatokat a kérés objektumhoz csatoljuk
     next(); // Továbbengedjük a kérést a következő middleware-re vagy a controllerre

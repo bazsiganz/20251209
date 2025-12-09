@@ -4,9 +4,9 @@ POST http://localhost:3000/users/register
 Content-Type: application/json
 
 {
-    "email": "user26@server.com",
-    "name": "Teszt Elek",
-    "password": "user23_pwd"
+    "email": "admin@server.com",
+    "name": "Admin Elek",
+    "password": "admin"
 
 }
 //    "password": "user23_pwd"
@@ -16,21 +16,22 @@ Content-Type: application/json
 ### Bejelentkezés
 # Használd a regisztrált felhasználó adatait!
 # A @name direktívával elmentjük a választ egy 'loginResponse' nevű változóba.
-@name loginRequest
+
 POST http://localhost:3000/users/login
 Content-Type: application/json
 
 {
-    "email": "user26@server.com",
-    "password": "user23_pwd"
+    "email": "admin@server.com",
+    "password": "admin"
 }
+
 
 ### --------------------------------------------------
 
 ### GET kérés az összes feladat lekérdezésére (AUTHENTIKÁLT)
 # FONTOS: A bejelentkezés után kapott tokent másold be ide a <...> helyére!
 GET http://localhost:3000/tasks
-Authorization: Bearer 2c88cf43d6c877bb80021b2a674c86157f855a607c107f436f0a993a65ef34a2
+Authorization: Bearer 707cf8c41d55498637c1b58cc1b7742560e02242c43a16db1573920315837bbe
 
 
 ### --------------------------------------------------
@@ -45,7 +46,7 @@ Content-Type: application/json
 {
     "title": "Vegyél tejet",
    "description": "2,8%-os",
-    "userId": 2
+    "userId": 1
 }
 
 ### --------------------------------------------------
@@ -58,7 +59,7 @@ Content-Type: application/json
 {
     "title": "Házi feladat",
    "description": "Csináld meg!",
-    "userId": 3
+    "userId": 1
 }
 
 ### --------------------------------------------------
@@ -82,3 +83,11 @@ DELETE http://localhost:3000/users/3
 GET http://localhost:3000/tasks/page/1
 
 ### --------------------------------------------------
+
+POST http://localhost:3000/users/login
+Content-Type: application/json
+
+{
+    "email": "user26@server.com",
+    "password": "user23_pwd"
+}
